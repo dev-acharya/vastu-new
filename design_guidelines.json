@@ -1,0 +1,136 @@
+{
+  "project_name": "Acharya Lavbhushan Vastu",
+  "design_philosophy": {
+    "theme": "Modern Zen",
+    "core_values": ["Clarity", "Authority", "Abundance", "Space"],
+    "personality": "Professional Consultant, not Traditional Pundit",
+    "visual_style": "Minimalist Luxury, High-whitespace, Trusted Authority"
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Playfair Display, serif",
+      "body": "Manrope, sans-serif"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-6xl font-bold tracking-tight leading-tight",
+      "h2": "text-3xl md:text-5xl font-semibold tracking-tight",
+      "h3": "text-2xl md:text-3xl font-medium",
+      "body_lg": "text-lg md:text-xl leading-relaxed",
+      "body": "text-base leading-relaxed text-slate-600",
+      "caption": "text-sm text-slate-500 uppercase tracking-widest"
+    },
+    "pairing_rule": "Use Playfair Display for all Headings (H1-H3) to establish authority. Use Manrope for all body text, buttons, and UI elements for modern readability."
+  },
+  "colors": {
+    "palette": {
+      "primary": "#0F172A", 
+      "secondary": "#10B981", 
+      "accent": "#D97706",
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "text_primary": "#0F172A",
+      "text_secondary": "#475569",
+      "border": "#E2E8F0"
+    },
+    "usage": {
+      "primary": "Headings, Strong borders, Footer background",
+      "secondary": "Success states, Trust badges, Subtle backgrounds",
+      "accent": "Primary CTA Buttons, Key highlights (use sparingly)",
+      "background": "Page background, Section backgrounds (alternating)",
+      "surface": "Cards, Form containers, Modals"
+    },
+    "gradients": {
+      "hero_overlay": "linear-gradient(to right, rgba(248,250,252,0.95), rgba(248,250,252,0.7), rgba(248,250,252,0))",
+      "gold_shimmer": "linear-gradient(45deg, #F59E0B, #FCD34D, #F59E0B)"
+    }
+  },
+  "spacing_and_layout": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_padding": "py-16 md:py-24 lg:py-32",
+    "grid_gap": "gap-8 md:gap-12",
+    "border_radius": "rounded-2xl",
+    "layout_rules": [
+      "Mobile-First: Always design for single column first, then expand to 2-3 columns on md/lg.",
+      "Asymmetry: Avoid perfect symmetry. Use 60/40 splits in Hero and Feature sections.",
+      "Whitespace: Use generous padding (py-24) to create a feeling of 'Vastu compliant' open space.",
+      "Bento Grid: Use for Service Packages - make the 'Residential Vastu' card larger (col-span-2) than others."
+    ]
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-accent hover:bg-accent/90 text-white font-bold py-4 px-8 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1",
+      "secondary": "bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold py-3 px-8 rounded-full transition-all",
+      "sticky_whatsapp": "fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl z-50 hover:scale-110 transition-transform animate-bounce-subtle"
+    },
+    "cards": {
+      "service_card": "bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:border-accent/30 transition-all duration-300 group",
+      "testimonial_card": "bg-slate-50 p-8 rounded-2xl border-l-4 border-accent italic relative quote-icon-bg"
+    },
+    "form": {
+      "input": "w-full bg-slate-50 border-0 border-b-2 border-slate-200 focus:border-accent focus:ring-0 px-4 py-3 transition-colors text-lg",
+      "container": "bg-white p-8 md:p-12 rounded-3xl shadow-2xl border border-slate-100"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": "https://images.unsplash.com/photo-1758548157747-285c7012db5b",
+      "consultant_photo": "https://alb-web-assets.s3.ap-south-1.amazonaws.com/acharyalavbhushan/uploads/profileImage/8eb6bb04-195b-4b6c-8386-15553aa16d90",
+      "office_meeting": "https://images.unsplash.com/photo-1750768145390-f0ad18d3e65b",
+      "happy_family": "https://images.unsplash.com/photo-1677028096641-95e983394711",
+      "businessman": "https://images.unsplash.com/photo-1668342081604-0dc7e605fd90"
+    },
+    "icons": "Use 'lucide-react' for all UI icons (ChevronRight, Star, CheckCircle, MapPin, Phone, Instagram, Menu, X)."
+  },
+  "sections_guide": {
+    "hero": {
+      "layout": "Split Left-Align",
+      "elements": ["Headline (H1)", "Subheadline (H3)", "Primary CTA", "Trust Badges (Years Exp, Lives Transformed)"],
+      "bg_style": "Use 'hero_bg' with a heavy white/slate gradient overlay on the left to ensure text readability."
+    },
+    "authority": {
+      "layout": "Grid 3-col",
+      "style": "Minimal stats counters with large numbers in 'Playfair Display' and label in 'Manrope'.",
+      "bg": "bg-primary text-white"
+    },
+    "services": {
+      "layout": "Bento Grid",
+      "cards": ["Residential (Large)", "Commercial", "Plot Selection", "Online Consultation"]
+    },
+    "process": {
+      "layout": "Vertical Step List or Horizontal Timeline",
+      "style": "Clean typography with connecting lines."
+    },
+    "lead_magnet": {
+      "layout": "Centered Focus",
+      "style": "High contrast, gold border/glow effect to emphasize value.",
+      "content": "Free Mini Audit Form"
+    }
+  },
+  "motion": {
+    "entrance": "fade-in-up (0.5s ease-out)",
+    "hover": "scale-105 shadow-lg",
+    "scroll": "Use 'framer-motion' for simple scroll-triggered reveals of sections."
+  },
+  "accessibility": {
+    "contrast": "Ensure text-primary on background meets WCAG AA (4.5:1).",
+    "focus_states": "Visible focus rings in accent color for keyboard navigation.",
+    "aria_labels": "Required for all icon-only buttons (like WhatsApp sticky)."
+  },
+  "instructions_to_main_agent": [
+    "1. Setup Tailwind config to include 'Playfair Display' and 'Manrope' (import from Google Fonts).",
+    "2. Implement the 'Sticky WhatsApp' button immediately in the Layout/App component.",
+    "3. Build the Lead Form to capture Name, City, Property Type, WhatsApp. Store in local state/dummy backend for now.",
+    "4. Use the provided image URLs strictly.",
+    "5. Ensure the mobile view is perfect (stack columns, adjust padding).",
+    "6. Do NOT use gradients for text. Keep text solid #0F172A or #FFFFFF.",
+    "7. Add a subtle 'grain' texture to the background if possible for a premium paper feel."
+  ],
+  "universal_guidelines": {
+    "anti_ai_rules": [
+      "Avoid 'Inter' font for headings.",
+      "Do not use purple/teal gradients.",
+      "Do not center-align long paragraph text.",
+      "Use 2x more padding than standard tailwind classes (e.g., p-8 instead of p-4)."
+    ]
+  }
+}
