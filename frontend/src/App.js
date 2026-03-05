@@ -558,21 +558,21 @@ const ServicesSection = () => {
                     style={{ backgroundImage: `url(${service.bgImage})` }}
                   />
 
+                  {/* Popular Badge - positioned at top-right corner */}
+                  {service.isPopular &&
+                    <div className="absolute -top-3 -right-3 z-20 flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-amber-500 rounded-full px-4 py-2 shadow-lg">
+                      <Star className="w-4 h-4 fill-white text-white" />
+                      <span className="text-sm font-semibold text-white">Most Popular</span>
+                    </div>
+                  }
+
                   {/* Content */}
                   <div className="relative z-10 flex flex-col flex-1">
-                    {/* Popular Badge */}
-                    {service.isPopular &&
-                    <div className="absolute top-0 left-0 flex items-center gap-1.5 bg-gradient-to-r from-amber-100 to-amber-200 rounded-full px-4 py-1.5">
-                        <Star className="w-4 h-4 fill-amber-600 text-amber-600" />
-                        <span className="text-sm font-semibold text-amber-700">Most Popular</span>
-                      </div>
-                    }
-
                     {/* Icon */}
                     <div
                       className={`w-16 h-16 rounded-xl flex items-center justify-center mb-6 ${
                       service.isPopular ?
-                      'bg-gradient-to-br from-amber-100 to-amber-200 mt-8' :
+                      'bg-gradient-to-br from-amber-100 to-amber-200' :
                       'bg-gray-100'}`
                       }>
 
