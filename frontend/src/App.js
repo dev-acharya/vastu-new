@@ -21,7 +21,13 @@ import {
   Shield,
   Sparkles,
   Menu,
-  X
+  X,
+  Banknote,
+  HeartPulse,
+  Briefcase,
+  Heart,
+  AlertTriangle,
+  TrendingDown
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -190,8 +196,8 @@ const HeroSection = () => {
               <span className="text-emerald-600"> Harmony</span>
             </h1>
             <p className="text-lg md:text-xl text-slate-600 leading-relaxed mb-8">
-              अपने घर या ऑफिस की ऊर्जा को सही दिशा दें। Scientific Vastu से पाएं 
-              prosperity, peace और positive results.
+              Align your home or office energy in the right direction. Get prosperity, 
+              peace and positive results through Scientific Vastu.
             </p>
 
             {/* Trust Badges */}
@@ -261,46 +267,52 @@ const HeroSection = () => {
 // Problems Section
 const ProblemsSection = () => {
   const problems = [
-    { icon: "💰", title: "Financial Blockages", desc: "लगातार आर्थिक परेशानियां और money flow में रुकावट" },
-    { icon: "🏥", title: "Health Issues", desc: "परिवार में बार-बार health problems" },
-    { icon: "💼", title: "Career Delays", desc: "करियर में growth नहीं हो रही, promotion में delay" },
-    { icon: "💑", title: "Marriage Delays", desc: "शादी में देरी या रिश्तों में तनाव" },
-    { icon: "😰", title: "Stress & Conflicts", desc: "घर में शांति नहीं, बार-बार झगड़े" },
-    { icon: "📉", title: "Business Not Growing", desc: "Business में मेहनत के बाद भी results नहीं" },
+    { icon: Banknote, title: "Financial Blockages", desc: "Constant money flow issues and unexpected financial obstacles" },
+    { icon: HeartPulse, title: "Health Issues", desc: "Recurring health problems affecting family members" },
+    { icon: Briefcase, title: "Career Delays", desc: "No career growth, delayed promotions despite hard work" },
+    { icon: Heart, title: "Marriage Delays", desc: "Delay in marriage or tension in relationships" },
+    { icon: AlertTriangle, title: "Stress & Conflicts", desc: "Lack of peace at home, frequent arguments" },
+    { icon: TrendingDown, title: "Business Not Growing", desc: "No business results despite putting in effort" },
   ];
 
   return (
     <section className="py-16 md:py-24 bg-slate-50 grain-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-amber-600 font-semibold uppercase tracking-widest text-sm mb-4">
-            क्या आप भी face कर रहे हैं?
+          <p className="text-amber-600 font-semibold uppercase tracking-[3px] text-sm mb-4">
+            Are You Facing These?
           </p>
           <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
             These Common Problems?
           </h2>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            अगर इनमें से कोई भी problem है, तो शायद आपका space आपके against काम कर रहा है।
+            If you're experiencing any of these issues, your space might be working against you.
           </p>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {problems.map((problem, index) => (
-            <div 
-              key={index}
-              className="bg-white p-6 md:p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg hover:border-amber-200 transition-all duration-300"
-              data-testid={`problem-card-${index}`}
-            >
-              <span className="text-4xl mb-4 block">{problem.icon}</span>
-              <h3 className="font-heading text-xl font-semibold text-slate-900 mb-2">{problem.title}</h3>
-              <p className="text-slate-600">{problem.desc}</p>
-            </div>
-          ))}
+          {problems.map((problem, index) => {
+            const IconComponent = problem.icon;
+            return (
+              <div 
+                key={index}
+                className="bg-white p-6 md:p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg hover:border-amber-200 transition-all duration-300"
+                data-testid={`problem-card-${index}`}
+              >
+                <div className="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mb-5">
+                  <IconComponent className="w-7 h-7 text-amber-600" strokeWidth={1.8} />
+                </div>
+                <h3 className="font-heading text-xl font-semibold text-slate-900 mb-2">{problem.title}</h3>
+                <p className="text-slate-600">{problem.desc}</p>
+              </div>
+            );
+          })}
         </div>
 
         <div className="text-center mt-12">
           <p className="text-xl md:text-2xl font-heading font-semibold text-slate-900">
-            ➡️ Your space may be working <span className="text-red-500">against</span> you.
+            <ArrowRight className="w-6 h-6 inline mr-2 text-amber-600" />
+            Your space may be working <span className="text-red-500">against</span> you.
           </p>
         </div>
       </div>
@@ -426,7 +438,6 @@ const ServicesSection = () => {
   const services = [
     {
       name: "Residential Vastu",
-      nameHindi: "घर के लिए वास्तु",
       icon: HomeIcon,
       description: "Flat, Villa, Rented house - Online + On-site consultation",
       features: ["Complete energy analysis", "Room-wise corrections", "Remedy report", "30-day follow-up"],
@@ -434,7 +445,6 @@ const ServicesSection = () => {
     },
     {
       name: "Business / Office Vastu",
-      nameHindi: "व्यापार वास्तु",
       icon: Building2,
       description: "Shops, Offices, Factories - Boost your business growth",
       features: ["Space optimization", "Employee productivity", "Client attraction", "Financial growth tips"],
@@ -442,7 +452,6 @@ const ServicesSection = () => {
     },
     {
       name: "Plot Selection",
-      nameHindi: "प्लॉट चयन",
       icon: Map,
       description: "Pre-construction Vastu for new plots and buildings",
       features: ["Direction analysis", "Shape assessment", "Best orientation", "Construction guidance"],
@@ -475,8 +484,7 @@ const ServicesSection = () => {
             OUR SERVICES
           </p>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4">
-            <span className="font-heading">हमारी</span>{" "}
-            <span className="font-body">Services</span>
+            Our Services
           </h2>
           <p className="text-base text-gray-500 max-w-lg mx-auto">
             Simple packages designed for your specific needs
@@ -484,7 +492,7 @@ const ServicesSection = () => {
         </div>
 
         {/* Cards */}
-        <div className="grid md:grid-cols-3 gap-6 items-start">
+        <div className="grid md:grid-cols-3 gap-8 items-start">
           {services.map((service, index) => {
             const IconComponent = service.icon;
             return (
@@ -495,7 +503,7 @@ const ServicesSection = () => {
                 isVisible={isVisible}
               >
                 <div
-                  className={`bg-white rounded-2xl p-8 relative flex flex-col min-h-[420px] transition-all duration-300 cursor-default ${
+                  className={`bg-white rounded-2xl p-10 relative flex flex-col min-h-[480px] transition-all duration-300 cursor-default ${
                     service.isPopular 
                       ? 'border-[2.5px] border-amber-400 shadow-[0_8px_32px_rgba(245,166,35,0.15),0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_40px_rgba(245,166,35,0.22),0_4px_12px_rgba(0,0,0,0.06)]' 
                       : 'border border-gray-200 shadow-sm hover:shadow-lg'
@@ -504,53 +512,50 @@ const ServicesSection = () => {
                 >
                   {/* Popular Badge */}
                   {service.isPopular && (
-                    <div className="absolute top-4 left-4 flex items-center gap-1 bg-gradient-to-r from-amber-100 to-amber-200 rounded-full px-3 py-1">
-                      <Star className="w-3 h-3 fill-amber-600 text-amber-600" />
-                      <span className="text-xs font-semibold text-amber-700">Most Popular</span>
+                    <div className="absolute top-5 left-5 flex items-center gap-1.5 bg-gradient-to-r from-amber-100 to-amber-200 rounded-full px-4 py-1.5">
+                      <Star className="w-4 h-4 fill-amber-600 text-amber-600" />
+                      <span className="text-sm font-semibold text-amber-700">Most Popular</span>
                     </div>
                   )}
 
                   {/* Icon */}
                   <div 
-                    className={`w-14 h-14 rounded-xl flex items-center justify-center mb-5 ${
+                    className={`w-16 h-16 rounded-xl flex items-center justify-center mb-6 ${
                       service.isPopular 
-                        ? 'bg-gradient-to-br from-amber-100 to-amber-200 mt-6' 
+                        ? 'bg-gradient-to-br from-amber-100 to-amber-200 mt-8' 
                         : 'bg-gray-100'
                     }`}
                   >
                     <IconComponent 
-                      className={`w-7 h-7 ${service.isPopular ? 'text-amber-600' : 'text-gray-500'}`} 
+                      className={`w-8 h-8 ${service.isPopular ? 'text-amber-600' : 'text-gray-500'}`} 
                       strokeWidth={1.8}
                     />
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl md:text-[22px] font-bold text-slate-900 mb-1">
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">
                     {service.name}
                   </h3>
-                  <p className="text-sm font-medium text-amber-600 mb-3 font-heading">
-                    {service.nameHindi}
-                  </p>
 
                   {/* Description */}
-                  <p className="text-sm text-gray-500 leading-relaxed mb-5">
+                  <p className="text-base text-gray-500 leading-relaxed mb-6">
                     {service.description}
                   </p>
 
                   {/* Features */}
                   <div className="flex-1">
-                    <ul className="space-y-2.5">
+                    <ul className="space-y-4">
                       {service.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-center gap-2.5 text-sm text-gray-700">
+                        <li key={idx} className="flex items-center gap-3 text-base text-gray-700">
                           <div 
-                            className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${
+                            className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
                               service.isPopular 
                                 ? 'bg-gradient-to-br from-amber-400 to-amber-600' 
                                 : 'bg-gray-200'
                             }`}
                           >
                             <CheckCircle 
-                              className={`w-3 h-3 ${service.isPopular ? 'text-white' : 'text-gray-500'}`} 
+                              className={`w-4 h-4 ${service.isPopular ? 'text-white' : 'text-gray-500'}`} 
                               strokeWidth={2.5}
                             />
                           </div>
@@ -563,7 +568,7 @@ const ServicesSection = () => {
                   {/* Button */}
                   <button
                     onClick={scrollToForm}
-                    className={`w-full py-3.5 px-6 rounded-full text-[15px] font-semibold mt-6 transition-all duration-300 ${
+                    className={`w-full py-4 px-6 rounded-full text-base font-semibold mt-8 transition-all duration-300 ${
                       service.isPopular
                         ? 'bg-gradient-to-r from-amber-400 to-amber-600 text-white shadow-[0_4px_16px_rgba(230,126,34,0.3)] hover:shadow-[0_6px_24px_rgba(230,126,34,0.4)] hover:-translate-y-0.5'
                         : 'bg-transparent text-gray-700 border-2 border-gray-300 hover:border-amber-600 hover:text-amber-600'
@@ -584,25 +589,25 @@ const ServicesSection = () => {
 // Process Section
 const ProcessSection = () => {
   const steps = [
-    { step: "01", title: "Fill the Form", titleHi: "फॉर्म भरें", desc: "Share your basic details and property type" },
-    { step: "02", title: "Share Floor Plan", titleHi: "नक्शा भेजें", desc: "Send your floor plan or location on WhatsApp" },
-    { step: "03", title: "Energy Analysis", titleHi: "ऊर्जा विश्लेषण", desc: "Complete Vastu mapping of your space" },
-    { step: "04", title: "Receive Report", titleHi: "रिपोर्ट प्राप्त करें", desc: "Detailed personalized Vastu correction report" },
-    { step: "05", title: "Follow-up Support", titleHi: "सहायता", desc: "30-day support for implementing remedies" },
+    { step: "01", title: "Fill the Form", desc: "Share your basic details and property type" },
+    { step: "02", title: "Share Floor Plan", desc: "Send your floor plan or location on WhatsApp" },
+    { step: "03", title: "Energy Analysis", desc: "Complete Vastu mapping of your space" },
+    { step: "04", title: "Receive Report", desc: "Detailed personalized Vastu correction report" },
+    { step: "05", title: "Follow-up Support", desc: "30-day support for implementing remedies" },
   ];
 
   return (
     <section id="process" className="py-16 md:py-24 bg-slate-50 grain-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-amber-600 font-semibold uppercase tracking-widest text-sm mb-4">
+          <p className="text-amber-600 font-semibold uppercase tracking-[3px] text-sm mb-4">
             How It Works
           </p>
           <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
             Simple 5-Step Process
           </h2>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            आसान process - घर बैठे consultation
+            Easy process - Get consultation from home
           </p>
         </div>
 
@@ -616,8 +621,7 @@ const ProcessSection = () => {
                 <div className="relative z-10 w-12 h-12 md:w-16 md:h-16 bg-amber-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-lg md:text-xl">
                   {step.step}
                 </div>
-                <h3 className="font-heading text-lg md:text-xl font-semibold text-slate-900 mb-1">{step.title}</h3>
-                <p className="text-amber-600 text-sm font-medium mb-2">{step.titleHi}</p>
+                <h3 className="font-heading text-lg md:text-xl font-semibold text-slate-900 mb-2">{step.title}</h3>
                 <p className="text-slate-600 text-sm">{step.desc}</p>
               </div>
             ))}
@@ -635,28 +639,24 @@ const TestimonialsSection = () => {
       name: "Rajesh Sharma",
       location: "Mumbai",
       text: "Business revenue increased by 40% in just 4 months after Vastu corrections. Acharya Ji's guidance was spot on!",
-      textHi: "4 महीने में business में 40% growth हुई।",
       rating: 5,
     },
     {
       name: "Priya Gupta",
       location: "Delhi",
       text: "My son's health improved significantly after implementing the remedies. Forever grateful!",
-      textHi: "बेटे की health में काफी सुधार आया।",
       rating: 5,
     },
     {
       name: "Amit Patel",
       location: "Ahmedabad",
       text: "Marriage got fixed within 8 months of Vastu correction. Thank you Acharya Ji!",
-      textHi: "8 महीने में शादी हो गई।",
       rating: 5,
     },
     {
       name: "Sunita Verma",
       location: "Jaipur",
       text: "Finally peace at home after years of conflicts. The remedies were simple and effective.",
-      textHi: "घर में अब शांति है।",
       rating: 5,
     },
   ];
@@ -665,7 +665,7 @@ const TestimonialsSection = () => {
     <section id="testimonials" className="py-16 md:py-24 bg-white grain-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-amber-600 font-semibold uppercase tracking-widest text-sm mb-4">
+          <p className="text-amber-600 font-semibold uppercase tracking-[3px] text-sm mb-4">
             Real Results
           </p>
           <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
@@ -689,8 +689,7 @@ const TestimonialsSection = () => {
                     <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
-                <p className="text-slate-700 mb-2 italic">"{testimonial.text}"</p>
-                <p className="text-amber-600 text-sm font-medium mb-4">{testimonial.textHi}</p>
+                <p className="text-slate-700 mb-4 italic">"{testimonial.text}"</p>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center">
                     <span className="font-bold text-slate-600">{testimonial.name[0]}</span>
@@ -757,10 +756,10 @@ const LeadFormSection = () => {
           {/* Left Content */}
           <div className="text-white">
             <span className="inline-block bg-amber-500/20 text-amber-400 text-sm font-bold px-4 py-2 rounded-full mb-6">
-              🎁 FREE Vastu Mini Audit
+              FREE Vastu Mini Audit
             </span>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
-              अपने घर की <span className="text-amber-400">Energy Check</span> करें - बिल्कुल FREE!
+              Check Your Home's <span className="text-amber-400">Energy</span> - Absolutely FREE!
             </h2>
             <p className="text-xl text-slate-300 mb-8">
               Get your Top 3 Vastu defects identified within 24 hours. No obligation, no cost.
@@ -802,7 +801,7 @@ const LeadFormSection = () => {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">
-                    Your Name / आपका नाम *
+                    Your Name *
                   </label>
                   <Input
                     type="text"
@@ -817,7 +816,7 @@ const LeadFormSection = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">
-                    City / शहर *
+                    City *
                   </label>
                   <Input
                     type="text"
@@ -832,21 +831,20 @@ const LeadFormSection = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">
-                    Property Type / प्रॉपर्टी का प्रकार *
+                    Property Type *
                   </label>
-                  <Select 
+                  <select 
                     value={formData.property_type} 
-                    onValueChange={(value) => setFormData({...formData, property_type: value})}
+                    onChange={(e) => setFormData({...formData, property_type: e.target.value})}
+                    className="w-full bg-slate-50 border border-slate-200 rounded-md h-12 px-4 text-sm focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none cursor-pointer"
+                    data-testid="form-property-select"
+                    required
                   >
-                    <SelectTrigger className="w-full bg-slate-50 border-slate-200" data-testid="form-property-select">
-                      <SelectValue placeholder="Select property type" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="residential">Residential / घर</SelectItem>
-                      <SelectItem value="commercial">Commercial / ऑफिस/दुकान</SelectItem>
-                      <SelectItem value="plot">Plot / प्लॉट</SelectItem>
-                    </SelectContent>
-                  </Select>
+                    <option value="">Select property type</option>
+                    <option value="residential">Residential</option>
+                    <option value="commercial">Commercial / Office</option>
+                    <option value="plot">Plot</option>
+                  </select>
                 </div>
 
                 <div>
@@ -889,7 +887,8 @@ const LeadFormSection = () => {
                 </Button>
 
                 <p className="text-center text-xs text-slate-500">
-                  🔒 Your details are 100% confidential
+                  <Shield className="w-4 h-4 inline mr-1" />
+                  Your details are 100% confidential
                 </p>
               </form>
             )}
@@ -907,27 +906,22 @@ const FAQSection = () => {
   const faqs = [
     {
       question: "Do I need to break walls for Vastu corrections?",
-      questionHi: "क्या Vastu corrections के लिए walls तोड़नी पड़ेंगी?",
       answer: "No! Most Vastu defects can be corrected without any structural changes. We use remedies like placement corrections, colors, mirrors, and energy balancing techniques.",
     },
     {
       question: "Is Vastu consultation expensive?",
-      questionHi: "क्या Vastu consultation महंगी होती है?",
       answer: "Our consultations are affordable and designed to give you maximum value. The investment is minimal compared to the positive changes you'll experience in health, wealth, and relationships.",
     },
     {
       question: "Can rented homes be corrected?",
-      questionHi: "क्या किराये के घर में Vastu corrections हो सकते हैं?",
       answer: "Absolutely! We provide non-structural remedies that work perfectly for rented properties. Simple changes like furniture placement, colors, and small additions can create big positive shifts.",
     },
     {
       question: "Is online Vastu consultation effective?",
-      questionHi: "क्या Online Vastu consultation effective है?",
       answer: "Yes! With your floor plan and photos, we can accurately analyze your space. Online consultations have helped thousands of families across India and worldwide with excellent results.",
     },
     {
       question: "How long before I see results?",
-      questionHi: "Results कितने समय में दिखते हैं?",
       answer: "Many clients report feeling positive changes within weeks. Major improvements in health, relationships, and finances are typically noticed within 3-6 months of implementing the remedies.",
     },
   ];
@@ -944,11 +938,11 @@ const FAQSection = () => {
             Common Questions
           </p>
           <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-            FAQs
+            Frequently Asked Questions (FAQs)
           </h2>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-6">
           {faqs.map((faq, index) => (
             <div 
               key={index}
@@ -958,22 +952,17 @@ const FAQSection = () => {
               {/* Capsule-shaped Question Button */}
               <button
                 onClick={() => toggleFaq(index)}
-                className={`w-full flex items-center justify-between px-6 py-5 rounded-full transition-all duration-300 ${
+                className={`w-full flex items-center justify-between px-6 md:px-8 py-5 md:py-6 rounded-full transition-all duration-300 ${
                   openIndex === index 
                     ? 'bg-amber-500 text-white shadow-lg' 
                     : 'bg-white text-slate-900 hover:bg-amber-50 border border-slate-200 hover:border-amber-300'
                 }`}
               >
-                <div className="text-left pr-4">
-                  <p className={`font-semibold text-base md:text-lg ${openIndex === index ? 'text-white' : 'text-slate-900'}`}>
-                    {faq.question}
-                  </p>
-                  <p className={`text-sm mt-0.5 ${openIndex === index ? 'text-amber-100' : 'text-amber-600'}`}>
-                    {faq.questionHi}
-                  </p>
-                </div>
+                <p className={`font-semibold text-base md:text-lg text-left pr-4 ${openIndex === index ? 'text-white' : 'text-slate-900'}`}>
+                  {faq.question}
+                </p>
                 <div 
-                  className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
+                  className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
                     openIndex === index 
                       ? 'bg-white/20 rotate-180' 
                       : 'bg-amber-100'
@@ -993,8 +982,8 @@ const FAQSection = () => {
                   openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
                 }`}
               >
-                <div className="px-6 py-5 bg-white mx-4 rounded-b-2xl border-x border-b border-slate-200 shadow-sm">
-                  <p className="text-slate-600 leading-relaxed">
+                <div className="px-6 md:px-8 py-5 bg-white mx-4 rounded-b-2xl border-x border-b border-slate-200 shadow-sm">
+                  <p className="text-slate-600 leading-relaxed text-base">
                     {faq.answer}
                   </p>
                 </div>
