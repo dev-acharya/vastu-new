@@ -554,7 +554,7 @@ const ServicesSection = () => {
 
                   {/* Popular Badge - positioned at top-center outside card */}
                   {service.isPopular &&
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-amber-500 rounded-full px-5 py-2 shadow-lg">
+                    <div className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-amber-500 rounded-full px-5 py-2 shadow-lg">
                       <Star className="w-4 h-4 fill-white text-white" />
                       <span className="text-sm font-semibold text-white">Most Popular</span>
                     </div>
