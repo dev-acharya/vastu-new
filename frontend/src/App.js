@@ -119,9 +119,9 @@ const Header = () => {
             <Button
               onClick={() => scrollTo('lead-form')}
               className="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-6 rounded-full"
-              data-testid="header-cta-btn">
+              data-testid="header-cta-btn">Vastu Check
 
-              Free Vastu Check
+
             </Button>
           </nav>
 
