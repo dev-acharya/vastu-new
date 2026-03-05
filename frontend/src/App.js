@@ -267,13 +267,43 @@ const HeroSection = () => {
 // Problems Section
 const ProblemsSection = () => {
   const problems = [
-  { icon: Banknote, title: "Financial Blockages", desc: "Constant money flow issues and unexpected financial obstacles" },
-  { icon: HeartPulse, title: "Health Issues", desc: "Recurring health problems affecting family members" },
-  { icon: Briefcase, title: "Career Delays", desc: "No career growth, delayed promotions despite hard work" },
-  { icon: Heart, title: "Marriage Delays", desc: "Delay in marriage or tension in relationships" },
-  { icon: AlertTriangle, title: "Stress & Conflicts", desc: "Lack of peace at home, frequent arguments" },
-  { icon: TrendingDown, title: "Business Not Growing", desc: "No business results despite putting in effort" }];
-
+    { 
+      icon: Banknote, 
+      title: "Financial Blockages", 
+      desc: "Constant money flow issues and unexpected financial obstacles",
+      bgImage: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80"
+    },
+    { 
+      icon: HeartPulse, 
+      title: "Health Issues", 
+      desc: "Recurring health problems affecting family members",
+      bgImage: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&q=80"
+    },
+    { 
+      icon: Briefcase, 
+      title: "Career Delays", 
+      desc: "No career growth, delayed promotions despite hard work",
+      bgImage: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80"
+    },
+    { 
+      icon: Heart, 
+      title: "Marriage Delays", 
+      desc: "Delay in marriage or tension in relationships",
+      bgImage: "https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80"
+    },
+    { 
+      icon: AlertTriangle, 
+      title: "Stress & Conflicts", 
+      desc: "Lack of peace at home, frequent arguments",
+      bgImage: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80"
+    },
+    { 
+      icon: TrendingDown, 
+      title: "Business Not Growing", 
+      desc: "No business results despite putting in effort",
+      bgImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80"
+    }
+  ];
 
   return (
     <section className="py-16 md:py-24 bg-slate-50 grain-bg">
@@ -296,16 +326,25 @@ const ProblemsSection = () => {
             return (
               <div
                 key={index}
-                className="bg-white p-6 md:p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg hover:border-amber-200 transition-all duration-300"
-                data-testid={`problem-card-${index}`}>
-
-                <div className="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mb-5">
-                  <IconComponent className="w-7 h-7 text-amber-600" strokeWidth={1.8} />
+                className="relative bg-white p-6 md:p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg hover:border-amber-200 transition-all duration-300 overflow-hidden"
+                data-testid={`problem-card-${index}`}
+              >
+                {/* Background Image */}
+                <div 
+                  className="absolute inset-0 opacity-[0.08] bg-cover bg-center"
+                  style={{ backgroundImage: `url(${problem.bgImage})` }}
+                />
+                
+                {/* Content */}
+                <div className="relative z-10">
+                  <div className="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mb-5">
+                    <IconComponent className="w-7 h-7 text-amber-600" strokeWidth={1.8} />
+                  </div>
+                  <h3 className="font-heading text-xl font-semibold text-slate-900 mb-2">{problem.title}</h3>
+                  <p className="text-slate-600">{problem.desc}</p>
                 </div>
-                <h3 className="font-heading text-xl font-semibold text-slate-900 mb-2">{problem.title}</h3>
-                <p className="text-slate-600">{problem.desc}</p>
-              </div>);
-
+              </div>
+            );
           })}
         </div>
 
@@ -316,8 +355,8 @@ const ProblemsSection = () => {
           </p>
         </div>
       </div>
-    </section>);
-
+    </section>
+  );
 };
 
 // Authority Section
@@ -441,21 +480,24 @@ const ServicesSection = () => {
     icon: HomeIcon,
     description: "Flat, Villa, Rented house - Online + On-site consultation",
     features: ["Complete energy analysis", "Room-wise corrections", "Remedy report", "30-day follow-up"],
-    isPopular: true
+    isPopular: true,
+    bgImage: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&q=80"
   },
   {
     name: "Business / Office Vastu",
     icon: Building2,
     description: "Shops, Offices, Factories - Boost your business growth",
     features: ["Space optimization", "Employee productivity", "Client attraction", "Financial growth tips"],
-    isPopular: false
+    isPopular: false,
+    bgImage: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80"
   },
   {
     name: "Plot Selection",
     icon: Map,
     description: "Pre-construction Vastu for new plots and buildings",
     features: ["Direction analysis", "Shape assessment", "Best orientation", "Construction guidance"],
-    isPopular: false
+    isPopular: false,
+    bgImage: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&q=80"
   }];
 
 
@@ -503,79 +545,88 @@ const ServicesSection = () => {
                 isVisible={isVisible}>
 
                 <div
-                  className={`bg-white rounded-2xl p-10 relative flex flex-col min-h-[480px] transition-all duration-300 cursor-default ${
+                  className={`bg-white rounded-2xl p-10 relative flex flex-col min-h-[480px] transition-all duration-300 cursor-default overflow-hidden ${
                   service.isPopular ?
                   'border-[2.5px] border-amber-400 shadow-[0_8px_32px_rgba(245,166,35,0.15),0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_40px_rgba(245,166,35,0.22),0_4px_12px_rgba(0,0,0,0.06)]' :
                   'border border-gray-200 shadow-sm hover:shadow-lg'} hover:-translate-y-1`
                   }
                   data-testid={`service-card-${index}`}>
 
-                  {/* Popular Badge */}
-                  {service.isPopular &&
-                  <div className="absolute top-5 left-5 flex items-center gap-1.5 bg-gradient-to-r from-amber-100 to-amber-200 rounded-full px-4 py-1.5">
-                      <Star className="w-4 h-4 fill-amber-600 text-amber-600" />
-                      <span className="text-sm font-semibold text-amber-700">Most Popular</span>
+                  {/* Background Image */}
+                  <div 
+                    className="absolute inset-0 opacity-[0.06] bg-cover bg-center"
+                    style={{ backgroundImage: `url(${service.bgImage})` }}
+                  />
+
+                  {/* Content */}
+                  <div className="relative z-10 flex flex-col flex-1">
+                    {/* Popular Badge */}
+                    {service.isPopular &&
+                    <div className="absolute top-0 left-0 flex items-center gap-1.5 bg-gradient-to-r from-amber-100 to-amber-200 rounded-full px-4 py-1.5">
+                        <Star className="w-4 h-4 fill-amber-600 text-amber-600" />
+                        <span className="text-sm font-semibold text-amber-700">Most Popular</span>
+                      </div>
+                    }
+
+                    {/* Icon */}
+                    <div
+                      className={`w-16 h-16 rounded-xl flex items-center justify-center mb-6 ${
+                      service.isPopular ?
+                      'bg-gradient-to-br from-amber-100 to-amber-200 mt-8' :
+                      'bg-gray-100'}`
+                      }>
+
+                      <IconComponent
+                        className={`w-8 h-8 ${service.isPopular ? 'text-amber-600' : 'text-gray-500'}`}
+                        strokeWidth={1.8} />
+
                     </div>
-                  }
 
-                  {/* Icon */}
-                  <div
-                    className={`w-16 h-16 rounded-xl flex items-center justify-center mb-6 ${
-                    service.isPopular ?
-                    'bg-gradient-to-br from-amber-100 to-amber-200 mt-8' :
-                    'bg-gray-100'}`
-                    }>
+                    {/* Title */}
+                    <h3 className="text-2xl font-bold text-slate-900 mb-4">
+                      {service.name}
+                    </h3>
 
-                    <IconComponent
-                      className={`w-8 h-8 ${service.isPopular ? 'text-amber-600' : 'text-gray-500'}`}
-                      strokeWidth={1.8} />
+                    {/* Description */}
+                    <p className="text-base text-gray-500 leading-relaxed mb-6">
+                      {service.description}
+                    </p>
 
+                    {/* Features */}
+                    <div className="flex-1">
+                      <ul className="space-y-4 !py-[15px]">
+                        {service.features.map((feature, idx) =>
+                        <li key={idx} className="flex items-center text-base !my-[9px] !pt-[6px] !pb-[6px] !gap-[9px] text-gray-700">
+                            <div
+                            className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
+                            service.isPopular ?
+                            'bg-gradient-to-br from-amber-400 to-amber-600' :
+                            'bg-gray-200'}`
+                            }>
+
+                              <CheckCircle
+                              className={`w-4 h-4 ${service.isPopular ? 'text-white' : 'text-gray-500'}`}
+                              strokeWidth={2.5} />
+
+                            </div>
+                            {feature}
+                          </li>
+                        )}
+                      </ul>
+                    </div>
+
+                    {/* Button */}
+                    <button
+                      onClick={scrollToForm}
+                      className={`w-full py-4 px-6 rounded-full text-base font-semibold mt-8 transition-all duration-300 ${
+                      service.isPopular ?
+                      'bg-gradient-to-r from-amber-400 to-amber-600 text-white shadow-[0_4px_16px_rgba(230,126,34,0.3)] hover:shadow-[0_6px_24px_rgba(230,126,34,0.4)] hover:-translate-y-0.5' :
+                      'bg-transparent text-gray-700 border-2 border-gray-300 hover:border-amber-600 hover:text-amber-600'}`
+                      }>
+
+                      Check Eligibility
+                    </button>
                   </div>
-
-                  {/* Title */}
-                  <h3 className="text-2xl font-bold text-slate-900 mb-4">
-                    {service.name}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-base text-gray-500 leading-relaxed mb-6">
-                    {service.description}
-                  </p>
-
-                  {/* Features */}
-                  <div className="flex-1">
-                    <ul className="space-y-4 !py-[15px] !shadow-2xs !bg-[#FFFFFF]">
-                      {service.features.map((feature, idx) =>
-                      <li key={idx} className="flex items-center text-base !my-[9px] !pt-[6px] !pb-[6px] !gap-[9px] text-gray-700">
-                          <div
-                          className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
-                          service.isPopular ?
-                          'bg-gradient-to-br from-amber-400 to-amber-600' :
-                          'bg-gray-200'}`
-                          }>
-
-                            <CheckCircle
-                            className={`w-4 h-4 ${service.isPopular ? 'text-white' : 'text-gray-500'}`}
-                            strokeWidth={2.5} />
-
-                          </div>
-                          {feature}
-                        </li>
-                      )}
-                    </ul>
-                  </div>
-
-                  {/* Button */}
-                  <button
-                    onClick={scrollToForm}
-                    className={`w-full py-4 px-6 rounded-full text-base font-semibold mt-8 transition-all duration-300 ${
-                    service.isPopular ?
-                    'bg-gradient-to-r from-amber-400 to-amber-600 text-white shadow-[0_4px_16px_rgba(230,126,34,0.3)] hover:shadow-[0_6px_24px_rgba(230,126,34,0.4)] hover:-translate-y-0.5' :
-                    'bg-transparent text-gray-700 border-2 border-gray-300 hover:border-amber-600 hover:text-amber-600'}`
-                    }>
-
-                    Check Eligibility
-                  </button>
                 </div>
               </AnimatedServiceCard>);
 
