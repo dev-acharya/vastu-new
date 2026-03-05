@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import axios from "axios";
@@ -378,32 +378,75 @@ const AuthoritySection = () => {
   );
 };
 
+// Animated Card for Services
+const AnimatedServiceCard = ({ children, index, isPopular, isVisible }) => {
+  const baseDelay = 0.2 + index * 0.15;
+  const scale = isPopular ? 1 : 0.96;
+  const translateY = isPopular ? -12 : 0;
+  const translateX = index === 0 ? 16 : index === 2 ? -16 : 0;
+
+  return (
+    <div
+      style={{
+        transform: isVisible
+          ? `translateY(${translateY}px) translateX(${translateX}px) scale(${scale})`
+          : "translateY(40px) scale(0.95)",
+        opacity: isVisible ? 1 : 0,
+        transition: `all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) ${baseDelay}s`,
+        transformOrigin: index === 0 ? "right center" : index === 2 ? "left center" : "center",
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
 // Services Section
 const ServicesSection = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   const services = [
     {
-      icon: <HomeIcon className="w-8 h-8" />,
-      title: "Residential Vastu",
-      titleHi: "घर के लिए वास्तु",
-      desc: "Flat, Villa, Rented house - Online + On-site consultation",
+      name: "Residential Vastu",
+      nameHindi: "घर के लिए वास्तु",
+      icon: HomeIcon,
+      description: "Flat, Villa, Rented house - Online + On-site consultation",
       features: ["Complete energy analysis", "Room-wise corrections", "Remedy report", "30-day follow-up"],
-      featured: true,
+      isPopular: true,
     },
     {
-      icon: <Building2 className="w-8 h-8" />,
-      title: "Business / Office Vastu",
-      titleHi: "व्यापार वास्तु",
-      desc: "Shops, Offices, Factories - Boost your business growth",
+      name: "Business / Office Vastu",
+      nameHindi: "व्यापार वास्तु",
+      icon: Building2,
+      description: "Shops, Offices, Factories - Boost your business growth",
       features: ["Space optimization", "Employee productivity", "Client attraction", "Financial growth tips"],
-      featured: false,
+      isPopular: false,
     },
     {
-      icon: <Map className="w-8 h-8" />,
-      title: "Plot Selection",
-      titleHi: "प्लॉट चयन",
-      desc: "Pre-construction Vastu for new plots and buildings",
+      name: "Plot Selection",
+      nameHindi: "प्लॉट चयन",
+      icon: Map,
+      description: "Pre-construction Vastu for new plots and buildings",
       features: ["Direction analysis", "Shape assessment", "Best orientation", "Construction guidance"],
-      featured: false,
+      isPopular: false,
     },
   ];
 
@@ -412,66 +455,126 @@ const ServicesSection = () => {
   };
 
   return (
-    <section id="services" className="py-16 md:py-24 bg-white grain-bg">
+    <section 
+      id="services" 
+      ref={sectionRef}
+      className="py-16 md:py-24"
+      style={{ background: "linear-gradient(180deg, #FFFDF7 0%, #FFF9EB 100%)" }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <p className="text-amber-600 font-semibold uppercase tracking-widest text-sm mb-4">
-            Our Services
+        {/* Header */}
+        <div 
+          className="text-center mb-14"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? "translateY(0)" : "translateY(20px)",
+            transition: "all 0.7s ease-out 0.1s",
+          }}
+        >
+          <p className="text-sm font-semibold tracking-[3px] uppercase text-amber-600 mb-3">
+            OUR SERVICES
           </p>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-            हमारी Services
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4">
+            <span className="font-heading">हमारी</span>{" "}
+            <span className="font-body">Services</span>
           </h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+          <p className="text-base text-gray-500 max-w-lg mx-auto">
             Simple packages designed for your specific needs
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-          {services.map((service, index) => (
-            <div 
-              key={index}
-              className={`bg-white p-8 rounded-2xl border transition-all duration-300 group ${
-                service.featured 
-                  ? 'border-amber-300 shadow-xl ring-2 ring-amber-100' 
-                  : 'border-slate-100 shadow-sm hover:shadow-xl hover:border-amber-200'
-              }`}
-              data-testid={`service-card-${index}`}
-            >
-              {service.featured && (
-                <span className="inline-block bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full mb-4">
-                  Most Popular
-                </span>
-              )}
-              <div className={`inline-flex p-4 rounded-2xl mb-6 ${
-                service.featured ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 text-slate-600 group-hover:bg-amber-100 group-hover:text-amber-600'
-              } transition-colors`}>
-                {service.icon}
-              </div>
-              <h3 className="font-heading text-xl md:text-2xl font-bold text-slate-900 mb-1">{service.title}</h3>
-              <p className="text-amber-600 font-medium mb-3">{service.titleHi}</p>
-              <p className="text-slate-600 mb-6">{service.desc}</p>
-              
-              <ul className="space-y-3 mb-8">
-                {service.features.map((feature, fIndex) => (
-                  <li key={fIndex} className="flex items-center gap-2 text-sm text-slate-600">
-                    <CheckCircle className="w-4 h-4 text-emerald-500" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <Button 
-                onClick={scrollToForm}
-                className={`w-full rounded-full font-semibold ${
-                  service.featured 
-                    ? 'bg-amber-600 hover:bg-amber-700 text-white' 
-                    : 'bg-slate-100 hover:bg-amber-600 text-slate-900 hover:text-white'
-                } transition-colors`}
+        {/* Cards */}
+        <div className="grid md:grid-cols-3 gap-6 items-start">
+          {services.map((service, index) => {
+            const IconComponent = service.icon;
+            return (
+              <AnimatedServiceCard
+                key={index}
+                index={index}
+                isPopular={service.isPopular}
+                isVisible={isVisible}
               >
-                Check Eligibility
-              </Button>
-            </div>
-          ))}
+                <div
+                  className={`bg-white rounded-2xl p-8 relative flex flex-col min-h-[420px] transition-all duration-300 cursor-default ${
+                    service.isPopular 
+                      ? 'border-[2.5px] border-amber-400 shadow-[0_8px_32px_rgba(245,166,35,0.15),0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_40px_rgba(245,166,35,0.22),0_4px_12px_rgba(0,0,0,0.06)]' 
+                      : 'border border-gray-200 shadow-sm hover:shadow-lg'
+                  } hover:-translate-y-1`}
+                  data-testid={`service-card-${index}`}
+                >
+                  {/* Popular Badge */}
+                  {service.isPopular && (
+                    <div className="absolute top-4 left-4 flex items-center gap-1 bg-gradient-to-r from-amber-100 to-amber-200 rounded-full px-3 py-1">
+                      <Star className="w-3 h-3 fill-amber-600 text-amber-600" />
+                      <span className="text-xs font-semibold text-amber-700">Most Popular</span>
+                    </div>
+                  )}
+
+                  {/* Icon */}
+                  <div 
+                    className={`w-14 h-14 rounded-xl flex items-center justify-center mb-5 ${
+                      service.isPopular 
+                        ? 'bg-gradient-to-br from-amber-100 to-amber-200 mt-6' 
+                        : 'bg-gray-100'
+                    }`}
+                  >
+                    <IconComponent 
+                      className={`w-7 h-7 ${service.isPopular ? 'text-amber-600' : 'text-gray-500'}`} 
+                      strokeWidth={1.8}
+                    />
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-xl md:text-[22px] font-bold text-slate-900 mb-1">
+                    {service.name}
+                  </h3>
+                  <p className="text-sm font-medium text-amber-600 mb-3 font-heading">
+                    {service.nameHindi}
+                  </p>
+
+                  {/* Description */}
+                  <p className="text-sm text-gray-500 leading-relaxed mb-5">
+                    {service.description}
+                  </p>
+
+                  {/* Features */}
+                  <div className="flex-1">
+                    <ul className="space-y-2.5">
+                      {service.features.map((feature, idx) => (
+                        <li key={idx} className="flex items-center gap-2.5 text-sm text-gray-700">
+                          <div 
+                            className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${
+                              service.isPopular 
+                                ? 'bg-gradient-to-br from-amber-400 to-amber-600' 
+                                : 'bg-gray-200'
+                            }`}
+                          >
+                            <CheckCircle 
+                              className={`w-3 h-3 ${service.isPopular ? 'text-white' : 'text-gray-500'}`} 
+                              strokeWidth={2.5}
+                            />
+                          </div>
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Button */}
+                  <button
+                    onClick={scrollToForm}
+                    className={`w-full py-3.5 px-6 rounded-full text-[15px] font-semibold mt-6 transition-all duration-300 ${
+                      service.isPopular
+                        ? 'bg-gradient-to-r from-amber-400 to-amber-600 text-white shadow-[0_4px_16px_rgba(230,126,34,0.3)] hover:shadow-[0_6px_24px_rgba(230,126,34,0.4)] hover:-translate-y-0.5'
+                        : 'bg-transparent text-gray-700 border-2 border-gray-300 hover:border-amber-600 hover:text-amber-600'
+                    }`}
+                  >
+                    Check Eligibility
+                  </button>
+                </div>
+              </AnimatedServiceCard>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -799,6 +902,8 @@ const LeadFormSection = () => {
 
 // FAQ Section
 const FAQSection = () => {
+  const [openIndex, setOpenIndex] = useState(null);
+  
   const faqs = [
     {
       question: "Do I need to break walls for Vastu corrections?",
@@ -827,38 +932,76 @@ const FAQSection = () => {
     },
   ];
 
+  const toggleFaq = (index) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
   return (
     <section id="faq" className="py-16 md:py-24 bg-slate-50 grain-bg">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-amber-600 font-semibold uppercase tracking-widest text-sm mb-4">
+          <p className="text-amber-600 font-semibold uppercase tracking-[3px] text-sm mb-4">
             Common Questions
           </p>
           <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-            अक्सर पूछे जाने वाले प्रश्न
+            FAQs
           </h2>
         </div>
 
-        <Accordion type="single" collapsible className="space-y-4">
+        <div className="space-y-4">
           {faqs.map((faq, index) => (
-            <AccordionItem 
-              key={index} 
-              value={`item-${index}`}
-              className="bg-white rounded-2xl border border-slate-100 px-6 shadow-sm"
+            <div 
+              key={index}
               data-testid={`faq-item-${index}`}
+              className="overflow-hidden"
             >
-              <AccordionTrigger className="text-left py-6 hover:no-underline">
-                <div>
-                  <p className="font-heading text-lg font-semibold text-slate-900">{faq.question}</p>
-                  <p className="text-amber-600 text-sm mt-1">{faq.questionHi}</p>
+              {/* Capsule-shaped Question Button */}
+              <button
+                onClick={() => toggleFaq(index)}
+                className={`w-full flex items-center justify-between px-6 py-5 rounded-full transition-all duration-300 ${
+                  openIndex === index 
+                    ? 'bg-amber-500 text-white shadow-lg' 
+                    : 'bg-white text-slate-900 hover:bg-amber-50 border border-slate-200 hover:border-amber-300'
+                }`}
+              >
+                <div className="text-left pr-4">
+                  <p className={`font-semibold text-base md:text-lg ${openIndex === index ? 'text-white' : 'text-slate-900'}`}>
+                    {faq.question}
+                  </p>
+                  <p className={`text-sm mt-0.5 ${openIndex === index ? 'text-amber-100' : 'text-amber-600'}`}>
+                    {faq.questionHi}
+                  </p>
                 </div>
-              </AccordionTrigger>
-              <AccordionContent className="text-slate-600 pb-6 leading-relaxed">
-                {faq.answer}
-              </AccordionContent>
-            </AccordionItem>
+                <div 
+                  className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
+                    openIndex === index 
+                      ? 'bg-white/20 rotate-180' 
+                      : 'bg-amber-100'
+                  }`}
+                >
+                  <ChevronDown 
+                    className={`w-5 h-5 transition-transform duration-300 ${
+                      openIndex === index ? 'text-white' : 'text-amber-600'
+                    }`} 
+                  />
+                </div>
+              </button>
+
+              {/* Answer Panel */}
+              <div 
+                className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                  openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                }`}
+              >
+                <div className="px-6 py-5 bg-white mx-4 rounded-b-2xl border-x border-b border-slate-200 shadow-sm">
+                  <p className="text-slate-600 leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </div>
+              </div>
+            </div>
           ))}
-        </Accordion>
+        </div>
       </div>
     </section>
   );
